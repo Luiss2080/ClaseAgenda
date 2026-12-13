@@ -1,23 +1,32 @@
 # ClaseAgenda: plan
 
+Paquetes de clases con saldo, reposiciones y reporte de avance para los padres.
+
 ## Fase 0. Validación
 - [ ] Entrevistar a 5 posibles clientes (profesores particulares e institutos)
 - [ ] Confirmar el problema y cuánto pagarían
 - [ ] Probar pantallas de muestra
 
-## Fase 1. Base local
-- [ ] Navegación y esquema SQLite
+## Hecho
+- [x] Proyecto Expo, esquema SQLite y navegación
+- [x] Lista, alta y detalle (alumnos con clases, pagos y total pagado)
+
+## Fase 1. Completar la base
+- [ ] Probar la base en un teléfono
+- [ ] Editar y borrar registros
+
+## Fase 2. Núcleo de la propuesta
 - [ ] Alumnos y horarios
 - [ ] Paquetes con saldo
 - [ ] Asistencia y reposiciones
 
-## Fase 2. Diferenciador
+## Fase 3. Diferenciador
 - [ ] Notas de avance
 - [ ] Reporte para padres
 - [ ] Aviso de renovación
-- [ ] Definir servidor solo si las funciones compartidas lo requieren
 
-## Fase 3. Piloto
-- [ ] Probar con 1 a 3 clientes reales
-- [ ] Verificar los criterios de [SPEC.md](SPEC.md)
-- [ ] Ajustar y decidir precio
+## Fase 4. Piloto y lanzamiento
+- [ ] Piloto con 1 a 3 clientes
+- [ ] APK y release v1.0.0
+
+Detalle: [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md)

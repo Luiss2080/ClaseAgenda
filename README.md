@@ -1,12 +1,20 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" alt="ClaseAgenda" width="96" height="96">
+<img src="docs/assets/logo.svg" alt="ClaseAgenda" width="96" height="96"/>
 
 # ClaseAgenda
 
-**Agenda de clases particulares: alumnos, horarios, mensualidad cobrada o pendiente.** Pensado para profesores particulares y academias pequeñas, offline.
+**Paquetes de clases con saldo, reposiciones y reporte de avance para los padres.**
 
-[🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
+<p>
+<img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo" alt="Expo"/>
+<img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react" alt="React_Native"/>
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript"/>
+<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite" alt="SQLite"/>
+<img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
+</p>
+
+[💡 Propuesta](#-propuesta) · [🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
 
 </div>
 
@@ -16,66 +24,53 @@
 
 Paquetes de clases con saldo, reposiciones y reporte de avance para los padres.
 
-**Para:** Profesores particulares e institutos · **Estado:** propuesta, aún sin construir
-
-📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
-
-> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+**Para:** Profesores particulares e institutos · **Estado:** en desarrollo (base programada, sin probar en teléfono)
 
 ## 🚀 Características
 
-- Alumnos con materia y mensualidad pactada.
-- Clases con fecha, hora, duración y tema dado.
-- Estados de clase: realizada, cancelada o reprogramada.
-- Control de pagos por mes y alumnos con deuda.
-- Recordatorio de clase y de cobro por notificación y WhatsApp.
+### Ya programado
+- Lista y alta, pantalla de detalle y formularios: alumnos con clases, pagos y total pagado.
+- Base de datos local SQLite y validaciones con pruebas.
 
-> Sin servidores, sin suscripciones y sin servicios de pago: todos los datos viven en el dispositivo (SQLite).
+### Planificado
+- [ ] Alumnos y horarios
+- [ ] Paquetes con saldo
+- [ ] Asistencia y reposiciones
+- [ ] Notas de avance
+- [ ] Reporte para padres
+- [ ] Aviso de renovación
 
 ## 🧰 Stack
 
 | Capa | Tecnología |
 |---|---|
 | App | React Native + Expo (TypeScript) |
-| Datos | SQLite local (expo-sqlite) |
 | Navegación | Expo Router |
-| Recordatorios | Notificaciones locales (expo-notifications) |
-| Distribución | APK / EAS Build local |
-
-### Modelo de datos
-
-- `alumnos` (id, nombre, telefono, materia, mensualidad)
-- `clases` (id, alumno_id, fecha, hora, duracion_min, estado, tema)
-- `pagos` (id, alumno_id, periodo, monto, fecha)
-
-El detalle de cada tabla y la política de migraciones están en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
+| Datos | SQLite local (expo-sqlite) |
+| Pruebas | Jest |
 
 ## 🗺️ Roadmap
 
-1. Estructura base y navegación
-2. Alumnos y mensualidades
-3. Agenda de clases
-4. Pagos y deudas
-5. Recordatorios
+1. Completar la base (4 días)
+2. Núcleo de la propuesta (9 días)
+3. Diferenciador (6 días)
+4. Piloto y lanzamiento (12 días)
 
-> Detalle fase por fase: [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/SPEC.md](docs/SPEC.md) · [docs/PLANNING.md](docs/PLANNING.md) · [docs/DATOS.md](docs/DATOS.md) · [docs/PANTALLAS.md](docs/PANTALLAS.md) · [docs/PRUEBAS.md](docs/PRUEBAS.md) · [docs/BACKLOG.md](docs/BACKLOG.md)
+📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md)
 
 ## 📂 Estructura
 
 ```
 ClaseAgenda/
-├── app/            # Pantallas y rutas (Expo Router)
-├── src/
-│   ├── db/         # Esquema, migraciones y consultas SQLite
-│   ├── components/ # Componentes reutilizables
-│   └── lib/        # Utilidades (formato, CSV)
-├── docs/assets/    # Logo y recursos del README
-└── .github/        # Plantillas, CI y Dependabot
+├── app/        # Pantallas y rutas
+├── src/        # Base de datos, componentes y lógica
+├── docs/       # Propuesta, planes y estado
+└── .github/    # CI y plantillas
 ```
 
 ## 🔧 Configuración
 
-**Requisitos:** Node.js 20+ y la app Expo Go (o un emulador).
+Requisitos: Node.js 20+ y Expo Go o un emulador.
 
 ```bash
 git clone https://github.com/Luiss2080/ClaseAgenda.git
@@ -84,25 +79,20 @@ npm install
 npx expo start
 ```
 
-Escaneá el QR con Expo Go para abrir la app en tu teléfono. La base local se crea sola en el primer arranque.
-
-El repositorio está en fase inicial: la estructura, la base de datos y la documentación están listas y la app se construye siguiendo el roadmap.
-
 ## 🧪 Pruebas
 
 ```bash
 npm test
-npm run lint
 npx tsc --noEmit
 ```
 
 ## 🤝 Contribuir
 
-Leé la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Para reportar vulnerabilidades consultá la [política de seguridad](SECURITY.md); para dudas, [SUPPORT.md](SUPPORT.md).
+Leé la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
 
 ## 📄 Licencia
 
-Distribuido bajo licencia MIT. Consultá [LICENSE](LICENSE).
+Licencia MIT. Ver [LICENSE](LICENSE).
 
 ---
 
