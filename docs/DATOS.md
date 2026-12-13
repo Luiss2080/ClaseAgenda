@@ -1,207 +1,173 @@
 # Modelo de datos — ClaseAgenda
 
-> Diseño detallado de la base SQLite: campos, validaciones, consultas y migraciones. Complementa la sección 6 de [SPEC.md](SPEC.md).
+Base SQLite local (expo-sqlite). La parte 1 describe **las tablas que ya existen en el código**; la parte 2, los **cambios propuestos** para la propuesta.
 
-## 1. Convenciones
+## Convenciones
+- Claves `id INTEGER PRIMARY KEY AUTOINCREMENT`; referencias `<entidad>_id`.
+- Fechas como texto ISO 8601. Importes como `REAL`, redondeados a 2 decimales al calcular.
+- Las migraciones van en `src/db/schema.ts`: se agrega una al final y **nunca se edita una publicada**.
+- Activar `PRAGMA foreign_keys = ON` y usar transacciones cuando se escriben varias tablas.
+- Consultas siempre con parámetros, sin concatenar texto del usuario.
 
-- Base local `SQLite` con `expo-sqlite`; versión del esquema en `PRAGMA user_version`.
-- Claves primarias `INTEGER AUTOINCREMENT` llamadas `id`.
-- Fechas como texto ISO `AAAA-MM-DD` (y `AAAA-MM-DDTHH:MM` cuando hay hora). Nunca se guardan textos como «hoy».
-- Montos como `REAL` en bolivianos; se redondean a 2 decimales al guardar y se formatean al mostrar.
-- Booleanos como `INTEGER` 0/1.
-- Los textos se guardan sin espacios sobrantes (`trim()`).
-- Todas las consultas usan parámetros (`?`), nunca concatenan texto del usuario.
-- Las claves foráneas se activan con `PRAGMA foreign_keys = ON` al abrir la base.
+## 1. Tablas actuales
 
-## 2. Relaciones
+### `alumnos`
 
-| Campo | Apunta a | Comportamiento |
+| Campo | Tipo | Descripción |
 |---|---|---|
-| `clases.alumno_id` | `alumnos` | Al borrar el padre se borran los hijos |
-| `pagos.alumno_id` | `alumnos` | Al borrar el padre se borran los hijos |
+| id | INTEGER | Clave primaria |
+| nombre | TEXT | Texto |
+| telefono | TEXT | Teléfono con código de país para WhatsApp |
+| materia | TEXT | Texto |
+| mensualidad | TEXT | Texto |
 
-```
-alumnos  ──<  clases, pagos
-clases
-pagos
-```
+### `clases`
 
-## 3. Detalle por tabla
-
-### 3.1 `alumnos`
-
-Alumnos con materia y mensualidad pactada.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `nombre` | TEXT → `string` | Texto | Obligatorio; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí nombre» |
-| `telefono` | TEXT → `string \| null` | Teléfono | Opcional; Solo dígitos, 7 a 15 caracteres (se ignoran espacios y guiones) | «Teléfono no válido» |
-| `materia` | TEXT → `string \| null` | Texto | Opcional; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí materia» |
-| `mensualidad` | REAL → `number` | Numérico decimal | Obligatorio; Mayor o igual a 0; Hasta 2 decimales; Valor inicial `0` | «Ingresá un número válido» |
-
-**Consultas base** (en `src/db/alumnos.ts`):
-
-```ts
-listar(): Promise<Alumno[]>            // SELECT * FROM alumnos ORDER BY id DESC
-obtener(id: number): Promise<Alumno | null>   // SELECT * FROM alumnos WHERE id = ?
-crear(datos: NuevoAlumno): Promise<number>   // INSERT INTO alumnos (nombre, telefono, materia, mensualidad) VALUES (?, ?, ?, ?)
-actualizar(id: number, datos: NuevoAlumno): Promise<void>   // UPDATE alumnos SET nombre = ?, telefono = ?, materia = ?, mensualidad = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM alumnos WHERE id = ?
-```
-
-### 3.2 `clases`
-
-Cada clase con fecha, hora, duración, tema y estado.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `alumno_id` | INTEGER → `number` | Selector de alumnos | Obligatorio; Debe existir en `alumnos` | «Elegí un registro» |
-| `fecha` | TEXT → `string` | Fecha | Obligatorio; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-| `hora` | TEXT → `string` | Hora | Obligatorio; Formato HH:MM (00:00–23:59) | «Hora no válida» |
-| `duracion_min` | INTEGER → `number` | Numérico entero | Obligatorio; Entero mayor o igual a 0; Valor inicial `60` | «Ingresá un número entero» |
-| `estado` | TEXT → `string` | Selector / fichas | Obligatorio; Uno de: `pendiente`, `realizada`, `cancelada`, `reprogramada`; Valor inicial `pendiente` | «Elegí una opción» |
-| `tema` | TEXT → `string \| null` | Texto | Opcional; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí tema» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_clases_alumno_id ON clases(alumno_id);
-CREATE INDEX IF NOT EXISTS idx_clases_fecha ON clases(fecha);
-CREATE INDEX IF NOT EXISTS idx_clases_estado ON clases(estado);
-```
-
-**Consultas base** (en `src/db/clases.ts`):
-
-```ts
-listar(): Promise<Clase[]>            // SELECT * FROM clases ORDER BY id DESC
-obtener(id: number): Promise<Clase | null>   // SELECT * FROM clases WHERE id = ?
-crear(datos: NuevoClase): Promise<number>   // INSERT INTO clases (alumno_id, fecha, hora, duracion_min, estado, tema) VALUES (?, ?, ?, ?, ?, ?)
-actualizar(id: number, datos: NuevoClase): Promise<void>   // UPDATE clases SET alumno_id = ?, fecha = ?, hora = ?, duracion_min = ?, estado = ?, tema = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM clases WHERE id = ?
-listarPorAlumno(alumno_id: number): Promise<Clase[]>   // WHERE alumno_id = ?
-```
-
-### 3.3 `pagos`
-
-Pagos mensuales por alumno.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `alumno_id` | INTEGER → `number` | Selector de alumnos | Obligatorio; Debe existir en `alumnos` | «Elegí un registro» |
-| `periodo` | TEXT → `string` | Texto | Obligatorio; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí periodo» |
-| `monto` | REAL → `number` | Numérico decimal | Obligatorio; Mayor a 0; Hasta 2 decimales | «Ingresá un monto mayor a 0» |
-| `fecha` | TEXT → `string` | Fecha | Obligatorio; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_pagos_alumno_id ON pagos(alumno_id);
-CREATE INDEX IF NOT EXISTS idx_pagos_fecha ON pagos(fecha);
-```
-
-**Consultas base** (en `src/db/pagos.ts`):
-
-```ts
-listar(): Promise<Pago[]>            // SELECT * FROM pagos ORDER BY id DESC
-obtener(id: number): Promise<Pago | null>   // SELECT * FROM pagos WHERE id = ?
-crear(datos: NuevoPago): Promise<number>   // INSERT INTO pagos (alumno_id, periodo, monto, fecha) VALUES (?, ?, ?, ?)
-actualizar(id: number, datos: NuevoPago): Promise<void>   // UPDATE pagos SET alumno_id = ?, periodo = ?, monto = ?, fecha = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM pagos WHERE id = ?
-listarPorAlumno(alumno_id: number): Promise<Pago[]>   // WHERE alumno_id = ?
-```
-
-## 4. Tipos TypeScript
-
-Copiar a `src/db/tipos.ts`:
-
-```ts
-export interface Alumno {
-  id: number;
-  nombre: string;
-  telefono: string | null;
-  materia: string | null;
-  mensualidad: number;
-}
-export type NuevoAlumno = Omit<Alumno, 'id'>;
-
-export interface Clase {
-  id: number;
-  alumno_id: number;
-  fecha: string;
-  hora: string;
-  duracion_min: number;
-  estado: string;
-  tema: string | null;
-}
-export type NuevoClase = Omit<Clase, 'id'>;
-
-export interface Pago {
-  id: number;
-  alumno_id: number;
-  periodo: string;
-  monto: number;
-  fecha: string;
-}
-export type NuevoPago = Omit<Pago, 'id'>;
-
-```
-
-## 5. Valores permitidos (enumeraciones)
-
-SQLite no tiene tipo enumerado: se valida en la capa de datos y se muestra con la etiqueta de la tabla.
-
-**`clases.estado`**
-
-| Valor guardado | Etiqueta en pantalla |
-|---|---|
-| `pendiente` | Pendiente |
-| `realizada` | Realizada |
-| `cancelada` | Cancelada |
-| `reprogramada` | Reprogramada |
-
-```ts
-export const CLASES_ESTADO = ['pendiente', 'realizada', 'cancelada', 'reprogramada'] as const;
-```
-
-## 6. Migraciones
-
-Migración 1 = esquema inicial (ya en `src/db/schema.ts`). Cada cambio posterior es una migración nueva al final de la lista; nunca se edita una ya publicada.
-
-| Versión | Fase | Motivo |
+| Campo | Tipo | Descripción |
 |---|---|---|
-| 2 | 3 | Enlazar la clase nueva con la original al reprogramar. |
-| 3 | 5 | Minutos de aviso de clase y plantillas de mensaje. |
+| id | INTEGER | Clave primaria |
+| alumno_id | INTEGER | Referencia a la tabla relacionada |
+| fecha | TEXT | Fecha en formato ISO 8601 |
+| hora | TEXT | Texto |
+| duracion_min | INTEGER | Número |
+| estado | TEXT | Texto |
+| tema | TEXT | Texto |
 
-**Migración 2** (fase 3)
+### `pagos`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| alumno_id | INTEGER | Referencia a la tabla relacionada |
+| periodo | TEXT | Texto |
+| monto | REAL | Importe en Bs, mayor o igual a 0 |
+| fecha | TEXT | Fecha en formato ISO 8601 |
+
+## 2. Cambios propuestos
+
+El SQL es una guía. Antes de aplicarlo, comparalo con las tablas actuales: si un concepto ya existe con otro nombre, reutilizalo en lugar de duplicarlo, y definí las referencias y valores por defecto.
+
+### HU-01 Alumnos y horarios
+
+Tabla nueva `horarios`:
 
 ```sql
-ALTER TABLE clases ADD COLUMN reprogramada_de INTEGER REFERENCES clases(id);
+CREATE TABLE horarios (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  alumno_id INTEGER,
+  dia TEXT,
+  hora TEXT,
+  duracion INTEGER
+);
 ```
 
-**Migración 3** (fase 5)
+- `alumno_id`: referencia a la tabla relacionada.
+- `dia`: texto.
+- `hora`: texto.
+- `duracion`: número.
+
+Regla a respetar: Se avisa si dos clases se cruzan.
+
+### HU-02 Paquetes con saldo
+
+Tabla nueva `paquetes`:
 
 ```sql
-CREATE TABLE ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL);
+CREATE TABLE paquetes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  alumno_id INTEGER,
+  clases INTEGER,
+  precio REAL,
+  vence TEXT
+);
 ```
 
-## 7. Esquema inicial completo
+- `alumno_id`: referencia a la tabla relacionada.
+- `clases`: número.
+- `precio`: importe en bs, mayor o igual a 0.
+- `vence`: fecha en formato iso 8601.
+
+Regla a respetar: El saldo no queda negativo.
+
+### HU-03 Asistencia y reposiciones
+
+Tabla nueva `asistencias`:
 
 ```sql
-CREATE TABLE alumnos (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT NOT NULL, telefono TEXT, materia TEXT, mensualidad REAL NOT NULL DEFAULT 0);
-CREATE TABLE clases (id INTEGER PRIMARY KEY AUTOINCREMENT, alumno_id INTEGER NOT NULL REFERENCES alumnos(id) ON DELETE CASCADE, fecha TEXT NOT NULL, hora TEXT NOT NULL, duracion_min INTEGER NOT NULL DEFAULT 60, estado TEXT NOT NULL DEFAULT 'pendiente', tema TEXT);
-CREATE TABLE pagos (id INTEGER PRIMARY KEY AUTOINCREMENT, alumno_id INTEGER NOT NULL REFERENCES alumnos(id) ON DELETE CASCADE, periodo TEXT NOT NULL, monto REAL NOT NULL, fecha TEXT NOT NULL);
+CREATE TABLE asistencias (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  clase_id INTEGER,
+  estado TEXT
+);
 ```
 
-## 8. Reglas de integridad que NO delega a la base
+- `clase_id`: referencia a la tabla relacionada.
+- `estado`: texto.
 
-- **RN-01** Una clase tiene estados: programada, realizada, cancelada o reprogramada.
-- **RN-02** Reprogramar una clase crea una nueva clase y deja la original como reprogramada.
-- **RN-03** No puede haber dos clases superpuestas en el mismo horario.
-- **RN-04** La mensualidad se paga por mes (AAAA-MM); un alumno debe si el mes actual no está pagado pasado el día de cobro.
-- **RN-05** Las clases canceladas por el profesor no se descuentan; las canceladas por el alumno quedan a criterio del profesor (sin descuento automático).
-- **RN-06** El recordatorio de clase se programa antes del inicio según los minutos configurados.
+Tabla nueva `reposiciones`:
 
-Estas reglas se implementan en `src/lib/` como funciones puras y se prueban de forma automática (ver [PRUEBAS.md](PRUEBAS.md)).
+```sql
+CREATE TABLE reposiciones (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  clase_id INTEGER,
+  fecha TEXT
+);
+```
+
+- `clase_id`: referencia a la tabla relacionada.
+- `fecha`: fecha en formato iso 8601.
+
+Regla a respetar: Una falta sin aviso descuenta la clase.
+
+### HU-04 Notas de avance
+
+Tabla nueva `notas`:
+
+```sql
+CREATE TABLE notas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  clase_id INTEGER,
+  texto TEXT
+);
+```
+
+- `clase_id`: referencia a la tabla relacionada.
+- `texto`: texto.
+
+Regla a respetar: Una nota se puede corregir sin cambiar su fecha.
+
+### HU-05 Reporte para padres
+
+No agrega tablas: se resuelve con una consulta del período.
+
+### HU-06 Aviso de renovación
+
+Tabla nueva `paquetes`:
+
+```sql
+CREATE TABLE paquetes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  avisado_en TEXT
+);
+```
+
+- `avisado_en`: fecha en formato iso 8601.
+
+Regla a respetar: No se avisa dos veces por el mismo paquete.
+
+## 3. Integridad y validaciones
+- RP-01: Se avisa si dos clases se cruzan. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-02: El saldo no queda negativo. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-03: Una falta sin aviso descuenta la clase. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-04: Una nota se puede corregir sin cambiar su fecha. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-05: Sin clases en el período se explica. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-06: No se avisa dos veces por el mismo paquete. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+
+## 4. Índices recomendados
+- Un índice por cada columna `_id` usada en listados.
+- Un índice por las fechas que se filtran.
+
+## 5. Respaldo y privacidad
+- Exportar todas las tablas a un archivo con fecha y permitir restaurarlo en una instalación limpia.
+- No guardar datos que ninguna pantalla use.
+- Borrar un registro borra también sus fotos y archivos.

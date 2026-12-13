@@ -1,277 +1,224 @@
-# Especificación del MVP — ClaseAgenda
+# Especificación — ClaseAgenda
 
 > Documento vivo. Si una decisión cambia, se actualiza acá primero y después en el código.
 
 ## 1. Resumen
 
-**Propuesta de valor:** Que el profesor particular sepa a quién le da clase hoy, qué tema dio y quién le debe la mensualidad.
+**Propuesta de valor:** Paquetes de clases con saldo, reposiciones y reporte de avance para los padres.
 
-**Problema:** Las clases y los pagos se llevan en un cuaderno o en el calendario; se olvidan clases reprogramadas, no se sabe qué se dio y los cobros se atrasan.
+**Cliente objetivo:** Profesores particulares e institutos. **Usuario principal:** profesor.
 
-**Cómo se resuelve hoy:** Cuaderno, calendario del celular y mensajes de WhatsApp.
+**Problema (por validar con entrevistas):** hoy se resuelve con cuaderno, planillas o mensajes sueltos, y cuesta:
+- Organizar la semana.
+- Saber cuántas clases quedan.
+- Cumplir lo pagado.
+- Recordar qué se trabajó.
+- Mostrar resultados.
+- No cortar la continuidad.
 
-**Usuario objetivo:** Profesor particular o academia pequeña con 5 a 40 alumnos y cobro mensual.
+**Métricas de éxito**
+- Cargar un registro nuevo en menos de 1 minuto.
+- Encontrar un registro existente en menos de 10 segundos.
+- Al menos un cliente del piloto acepta pagar después de dos semanas de uso.
 
-**Métricas de éxito del MVP:**
+## 2. Alcance
 
-- Ver la agenda del día en un vistazo.
-- Registrar el tema dado al terminar la clase en 10 segundos.
-- Saber quién debe el mes sin revisar mensajes.
+### Ya programado
+- Lista principal: ver registros y abrir uno.
+- Alta: cargar un registro nuevo con validación.
+- Detalle: ver el registro, sus movimientos y el total.
 
-## 2. Alcance del MVP
+### Incluido en la 1.0
+- Editar y borrar registros.
+- Alumnos y horarios.
+- Paquetes con saldo.
+- Asistencia y reposiciones.
+- Notas de avance.
+- Reporte para padres.
+- Aviso de renovación.
+- Respaldo y restauración de la base.
 
-### Incluido
-
-- Alumnos con materia y mensualidad pactada.
-- Clases con fecha, hora, duración y tema dado.
-- Estados de clase: realizada, cancelada o reprogramada.
-- Control de pagos por mes y alumnos con deuda.
-- Recordatorio de clase y de cobro por notificación y WhatsApp.
-
-### Fuera del MVP
-
-- Cuentas de usuario, inicio de sesión y multiusuario.
-- Servidor propio, nube o sincronización entre dispositivos.
-- Pagos en línea o pasarelas de cobro.
-- Publicación en App Store (iOS).
-- Cualquier servicio de pago o con costo recurrente.
+### Fuera de la 1.0
+- Facturación fiscal.
+- Cobros o pagos en línea dentro de la app.
+- Publicación en App Store.
+- Varios negocios en una misma instalación.
 
 ## 3. Reglas de negocio
 
-Reglas que el código **debe** cumplir. Cada una se cubre con pruebas automáticas cuando es lógica pura.
+### Generales
+- **RB-01** Ningún registro se guarda sin sus campos obligatorios.
+- **RB-02** Los montos son números mayores o iguales a cero, en bolivianos.
+- **RB-03** Las fechas se guardan en formato ISO y se muestran en formato local.
+- **RB-04** Toda acción que borra o anula pide confirmación.
+- **RB-05** Los totales y saldos se calculan desde los movimientos; no se escriben a mano.
 
-- **RN-01** Una clase tiene estados: programada, realizada, cancelada o reprogramada.
-- **RN-02** Reprogramar una clase crea una nueva clase y deja la original como reprogramada.
-- **RN-03** No puede haber dos clases superpuestas en el mismo horario.
-- **RN-04** La mensualidad se paga por mes (AAAA-MM); un alumno debe si el mes actual no está pagado pasado el día de cobro.
-- **RN-05** Las clases canceladas por el profesor no se descuentan; las canceladas por el alumno quedan a criterio del profesor (sin descuento automático).
-- **RN-06** El recordatorio de clase se programa antes del inicio según los minutos configurados.
+### De la propuesta
+- **RP-01** Se avisa si dos clases se cruzan.
+- **RP-02** El saldo no queda negativo.
+- **RP-03** Una falta sin aviso descuenta la clase.
+- **RP-04** Una nota se puede corregir sin cambiar su fecha.
+- **RP-05** Sin clases en el período se explica.
+- **RP-06** No se avisa dos veces por el mismo paquete.
 
 ## 4. Historias de usuario y criterios de aceptación
 
 Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pasa algo verificable.
 
-### HU-01 — Registrar alumnos y mensualidad
+### HU-01 — Alumnos y horarios
 
-**Como** profesor **quiero** cargar alumnos con su materia y mensualidad **para** saber cuánto cobrar a cada uno.
+**Como** profesor **quiero** alumnos y horarios **para** organizar la semana.
 
-**Fase:** 2 — Alumnos y mensualidades
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Criterios de aceptación:**
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando asigno un horario fijo a un alumno, entonces aparece en la agenda semanal.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Se avisa si dos clases se cruzan».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-1. **Dado:** no hay alumnos. **Cuando:** abro Alumnos. **Entonces:** veo el estado vacío con «Agregar alumno».
-2. **Dado:** mensualidad vacía o 0. **Cuando:** intento guardar. **Entonces:** la app avisa que debe ser mayor a 0.
+### HU-02 — Paquetes con saldo
 
-Criterios comunes a toda historia:
+**Como** profesor **quiero** paquetes con saldo **para** saber cuántas clases quedan.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-### HU-02 — Agendar clases
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando vendo un paquete y dicto clases, entonces cada clase descuenta una.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «El saldo no queda negativo».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Como** profesor **quiero** programar clases con fecha, hora y duración **para** organizar mi semana.
+### HU-03 — Asistencia y reposiciones
 
-**Fase:** 3 — Agenda de clases
+**Como** profesor **quiero** asistencia y reposiciones **para** cumplir lo pagado.
 
-**Criterios de aceptación:**
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-1. **Dado:** una clase de 18:00 a 19:00. **Cuando:** intento agendar otra a las 18:30. **Entonces:** la app avisa que se superpone y no guarda.
-2. **Dado:** una clase programada. **Cuando:** abro Agenda. **Entonces:** la veo en el día y hora correctos.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando marco presente, falta o aviso, entonces la falta avisada genera reposición.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «Una falta sin aviso descuenta la clase».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-Criterios comunes a toda historia:
+### HU-04 — Notas de avance
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Como** profesor **quiero** notas de avance **para** recordar qué se trabajó.
 
-### HU-03 — Marcar estado y tema dado
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Como** profesor **quiero** marcar clases como realizada, cancelada o reprogramada y anotar el tema **para** tener historial de lo enseñado.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando escribo una nota al terminar, entonces queda fechada en el historial.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Una nota se puede corregir sin cambiar su fecha».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Fase:** 3 — Agenda de clases
+### HU-05 — Reporte para padres
 
-**Criterios de aceptación:**
+**Como** profesor **quiero** reporte para padres **para** mostrar resultados.
 
-1. **Dado:** una clase de hoy. **Cuando:** la marco realizada con el tema «fracciones». **Entonces:** queda con el tema en el historial del alumno.
-2. **Dado:** una clase que reprogramo. **Cuando:** elijo nueva fecha. **Entonces:** se crea una nueva clase y la original queda como reprogramada.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-Criterios comunes a toda historia:
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando genero el reporte del mes, entonces reúne asistencia, saldo y notas en PDF.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «Sin clases en el período se explica».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+### HU-06 — Aviso de renovación
 
-### HU-04 — Controlar pagos y deudas
+**Como** profesor **quiero** aviso de renovación **para** no cortar la continuidad.
 
-**Como** profesor **quiero** registrar el pago del mes y ver quién debe **para** cobrar a tiempo.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Fase:** 4 — Pagos y deudas
-
-**Criterios de aceptación:**
-
-1. **Dado:** un alumno sin pago del mes. **Cuando:** abro Deudas. **Entonces:** aparece con el monto pendiente.
-2. **Dado:** registro el pago de mayo. **Cuando:** guardo. **Entonces:** el alumno sale de deudas de mayo.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-05 — Recordatorios
-
-**Como** profesor **quiero** recibir avisos de clase y de cobro y mandarlos por WhatsApp **para** que nadie falte ni se atrase.
-
-**Fase:** 5 — Recordatorios
-
-**Criterios de aceptación:**
-
-1. **Dado:** una clase en 60 minutos. **Cuando:** llega la hora del aviso. **Entonces:** recibo una notificación local con alumno y hora.
-2. **Dado:** un alumno con deuda. **Cuando:** toco «Recordar pago». **Entonces:** se abre WhatsApp con el mensaje prellenado.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando quedan dos clases o menos, entonces recibo un aviso para ofrecer otro paquete.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-06, entonces la app lo impide o lo avisa: «No se avisa dos veces por el mismo paquete».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
+- `app/index.tsx` — Lista principal.
+- `app/nuevo.tsx` — Alta.
+- `app/detalle/[id].tsx` — Detalle.
+- HU-01: Agenda semanal.
+- HU-02: Saldo en la ficha.
+- HU-03: Marcado rápido y pendientes.
+- HU-04: Historial de avance.
+- HU-05: Vista previa y compartir.
+- HU-06: Lista Por renovar.
 
-| Pantalla | Qué muestra | Acciones principales |
-|---|---|---|
-| Inicio | Clases de hoy y alumnos con deuda | Marcar clase, registrar pago |
-| Alumnos | Lista con materia, mensualidad y estado de pago | Crear, editar |
-| Agenda | Vista semanal con clases por día | Agendar, cambiar estado |
-| Formulario de clase | Alumno, fecha, hora, duración, tema | Guardar |
-| Pagos y deudas | Pagos por mes y deudores | Registrar pago, recordar por WhatsApp |
-| Ajustes | Minutos de aviso y plantilla de mensajes | Guardar |
-
-**Navegación:** la pantalla de inicio es el punto de partida; desde ahí se llega a cada sección con un toque y se vuelve con el botón atrás. Las acciones frecuentes (nuevo registro) están siempre a la vista. La navegación se implementa con Expo Router (rutas por archivo en `app/`).
+Detalle en [PANTALLAS.md](PANTALLAS.md).
 
 ## 6. Modelo de datos
-
-Base SQLite local versionada con `PRAGMA user_version`. Las fechas se guardan como texto ISO 8601 y los montos como números reales (en bolivianos).
-
-### `alumnos`
-
-Alumnos con materia y mensualidad pactada.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `nombre` | TEXT | Obligatorio |
-| `telefono` | TEXT | Opcional |
-| `materia` | TEXT | Opcional |
-| `mensualidad` | REAL | Obligatorio; Por defecto 0 |
-
-### `clases`
-
-Cada clase con fecha, hora, duración, tema y estado.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `alumno_id` | INTEGER | Obligatorio; Referencia a alumnos (se borra en cascada) |
-| `fecha` | TEXT | Obligatorio |
-| `hora` | TEXT | Obligatorio |
-| `duracion_min` | INTEGER | Obligatorio; Por defecto 60 |
-| `estado` | TEXT | Obligatorio; Por defecto “pendiente” |
-| `tema` | TEXT | Opcional |
-
-### `pagos`
-
-Pagos mensuales por alumno.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `alumno_id` | INTEGER | Obligatorio; Referencia a alumnos (se borra en cascada) |
-| `periodo` | TEXT | Obligatorio |
-| `monto` | REAL | Obligatorio |
-| `fecha` | TEXT | Obligatorio |
-
-Detalle de la política de migraciones: nunca editar una migración publicada; agregar una nueva al final de la lista en `src/db/schema.ts`.
+Tablas actuales: `alumnos`, `clases`, `pagos`. Cambios previstos y SQL en [DATOS.md](DATOS.md).
 
 ## 7. Casos borde a contemplar
-
-- Clase en un horario que cruza medianoche: no permitido en el MVP.
-- Alumno que paga adelantado varios meses: registrar un pago por mes.
-- Cambio de mensualidad: aplica desde el mes siguiente.
-- Cambio de zona horaria del teléfono: las horas se guardan locales.
+- Base vacía en el primer uso.
+- Nombres repetidos, textos muy largos y caracteres especiales.
+- Permiso de cámara, ubicación o avisos denegado.
+- La app se cierra en medio de un guardado.
+- Cambio de fecha o zona horaria del teléfono.
+- Se avisa si dos clases se cruzan.
+- El saldo no queda negativo.
+- Una falta sin aviso descuenta la clase.
+- Una nota se puede corregir sin cambiar su fecha.
+- Sin clases en el período se explica.
+- No se avisa dos veces por el mismo paquete.
 
 ## 8. Requisitos no funcionales
+- Uso sin conexión en todo lo que no dependa de un servidor.
+- Textos en español.
+- Listas fluidas con 1.000 registros.
+- Botones táctiles de al menos 44 puntos y buen contraste.
+- Datos personales mínimos y borrables.
 
-- **Offline total:** ninguna función del MVP requiere internet.
-- **Rendimiento:** la app abre en menos de 2 segundos; las listas responden de inmediato con cientos de registros (consultas con índices y listas virtualizadas).
-- **Privacidad:** los datos nunca salen del teléfono, salvo lo que el usuario comparte a propósito.
-- **Idioma y formato:** español de Bolivia, montos en bolivianos (Bs) con dos decimales, fechas día/mes/año.
-- **Usabilidad:** botones grandes, formularios cortos y flujos de pocos toques; pensado para usarse de pie y con una mano.
-- **Accesibilidad básica:** contraste suficiente, etiquetas de accesibilidad en botones y tamaño de texto que respeta el ajuste del sistema.
-- **Calidad:** `npm run lint`, `npx tsc --noEmit` y `npm test` pasan en cada commit (CI en GitHub Actions).
-- **Compatibilidad:** Android 8 o superior (probado con Expo Go y con el APK).
-
-### Capacidades de Expo que usa
-
-| Paquete | Para qué | Permiso |
-|---|---|---|
-| `expo-notifications` | Recordatorios locales (programados en el teléfono, sin servidor) | Notificaciones |
+### Capacidades que usa
+| Módulo | Para qué |
+|---|---|
+| expo-sqlite | Datos locales |
+| expo-print | Generar PDF |
+| expo-sharing | Compartir archivos |
+| expo-notifications | Avisos locales |
 
 ## 9. Riesgos y mitigaciones
-
 | Riesgo | Mitigación |
 |---|---|
-| Notificaciones desactivadas por el sistema | La agenda del día siempre es visible en Inicio. |
-| Conflictos de horario por error humano | Validación de superposición al guardar. |
-| Cambios de esquema que rompan datos | Migraciones con `PRAGMA user_version`; nunca editar una migración publicada |
-| El alcance crece | Todo lo que no esté en la sección 2 va a «Después del MVP» en el [ROADMAP](ROADMAP.md) |
+| El problema no es lo bastante importante | Entrevistar antes de construir |
+| Cargar datos a mano cansa | Medir el tiempo de carga en el piloto |
+| Se pierde o daña el teléfono | Respaldo y restauración |
+| Permiso denegado | Alternativa manual en cada función |
 
-## 10. Criterios para lanzar el MVP (v1.0.0)
-
-- [ ] Todas las historias de la sección 4 cumplen sus criterios de aceptación.
-- [ ] Todas las reglas de negocio de la sección 3 tienen pruebas o verificación manual.
-- [ ] Probado en un teléfono Android real, en modo avión.
-- [ ] APK generado con `npm run build:apk` e instalado en un teléfono limpio.
-- [ ] README con capturas de pantalla y CHANGELOG actualizado.
-- [ ] Release v1.0.0 publicado con el APK adjunto.
+## 10. Criterios para lanzar la 1.0.0
+- [ ] Todas las historias aceptadas.
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] APK probado en un teléfono limpio y en modo avión.
+- [ ] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
-
-| Término | Significado en ClaseAgenda |
-|---|---|
-| `alumnos` | Alumnos con materia y mensualidad pactada. |
-| `clases` | Cada clase con fecha, hora, duración, tema y estado. |
-| `pagos` | Pagos mensuales por alumno. |
-| `clases.estado` | Valores: pendiente, realizada, cancelada, reprogramada |
+- **alumnos**: tabla con nombre, telefono, materia, mensualidad.
+- **clases**: tabla con alumno id, fecha, hora, duracion min, estado, tema.
+- **pagos**: tabla con alumno id, periodo, monto, fecha.
 
 ## 12. Mensajes estándar
-
 | Situación | Mensaje |
 |---|---|
-| Campo obligatorio vacío | Completá este campo |
-| Número inválido | Ingresá un número válido |
-| Monto cero o negativo | El monto debe ser mayor a 0 |
-| Fecha inválida | Fecha no válida |
-| Guardado correcto | Guardado |
-| Error al guardar | No se pudo guardar. Intentá de nuevo |
-| Confirmar borrado | ¿Borrar «{nombre}»? No se puede deshacer |
-| Lista vacía | Todavía no hay nada acá. Tocá «+» para empezar |
+| Guardado | Guardado correctamente. |
+| Error al guardar | No se pudo guardar. Intentá de nuevo. |
+| Campo vacío | Completá este campo. |
+| Lista vacía | Todavía no hay registros. |
+| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| RP-01 | Se avisa si dos clases se cruzan. |
+| RP-02 | El saldo no queda negativo. |
+| RP-03 | Una falta sin aviso descuenta la clase. |
+| RP-04 | Una nota se puede corregir sin cambiar su fecha. |
+| RP-05 | Sin clases en el período se explica. |
+| RP-06 | No se avisa dos veces por el mismo paquete. |
 
 ## 13. Trazabilidad
-
-| Historia | Fase | Casos de prueba |
-|---|---|---|
-| HU-01 Registrar alumnos y mensualidad | 2 | CP-01-1, CP-01-2 |
-| HU-02 Agendar clases | 3 | CP-02-1, CP-02-2 |
-| HU-03 Marcar estado y tema dado | 3 | CP-03-1, CP-03-2 |
-| HU-04 Controlar pagos y deudas | 4 | CP-04-1, CP-04-2 |
-| HU-05 Recordatorios | 5 | CP-05-1, CP-05-2 |
+| Historia | Regla | Pantalla | Datos |
+|---|---|---|---|
+| HU-01 | RP-01 | Agenda semanal | horarios(alumno_id, dia, hora, duracion) |
+| HU-02 | RP-02 | Saldo en la ficha | paquetes(alumno_id, clases, precio, vence) |
+| HU-03 | RP-03 | Marcado rápido y pendientes | asistencias(clase_id, estado), reposiciones(clase_id, fecha) |
+| HU-04 | RP-04 | Historial de avance | notas(clase_id, texto) |
+| HU-05 | RP-05 | Vista previa y compartir | consulta del período |
+| HU-06 | RP-06 | Lista Por renovar | paquetes(avisado_en) |
 
 ## 14. Documentos relacionados
-
-- [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [BACKLOG.md](BACKLOG.md) · [ROADMAP.md](ROADMAP.md) · [PLANNING.md](PLANNING.md)
+[PROPUESTA.md](PROPUESTA.md) · [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md) · [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [ARQUITECTURA.md](ARQUITECTURA.md)
