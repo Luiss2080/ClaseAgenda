@@ -12,6 +12,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Paquetes de clases con saldo, reposiciones y reporte de avance para los padres.
+
+**Para:** Profesores particulares e institutos · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - Alumnos con materia y mensualidad pactada.
