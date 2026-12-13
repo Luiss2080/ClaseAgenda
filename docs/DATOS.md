@@ -142,13 +142,10 @@ No agrega tablas: se resuelve con una consulta del período.
 
 ### HU-06 Aviso de renovación
 
-Tabla nueva `paquetes`:
+Columnas nuevas en `paquetes`:
 
 ```sql
-CREATE TABLE paquetes (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  avisado_en TEXT
-);
+ALTER TABLE paquetes ADD COLUMN avisado_en TEXT;
 ```
 
 - `avisado_en`: fecha en formato iso 8601.
