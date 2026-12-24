@@ -81,7 +81,7 @@ export function buscarCruces<T extends Bloque>(nuevo: { id?: number; hora: strin
 /** Texto del aviso de cruce: «Se cruza con Ana (15:00 – 16:00).». */
 export function textoCruce(cruces: Bloque[]): string {
   const lista = cruces.map((c) => `${c.alumno} (${textoRango(c.hora, c.duracion)})`).join(', ');
-  return `Se avisa si dos clases se cruzan: esta clase se cruza con ${lista}.`;
+  return `Esta clase se cruza con ${lista}.`;
 }
 
 export type ErroresHorario = Partial<Record<'alumno' | 'dia' | 'hora' | 'duracion' | 'fecha', string>>;
