@@ -64,7 +64,7 @@ export default function Respaldo() {
     <Pantalla encabezado={<EncabezadoApp titulo="Respaldo de datos" subtitulo="Guarda o restaura un archivo" onAtras={() => (router.canGoBack() ? router.back() : router.replace('/ajustes'))} />}>
       <Aparece>
         <Hoja relleno={espacios.xl} curva className="gap-[12px] items-stretch">
-          <Image source={imagenes.ilustraciones.respaldo} className="w-full h-[150px]" resizeMode="contain" accessibilityIgnoresInvertColors />
+          <Image source={imagenes.ilustraciones.respaldo} style={{ width: '100%', height: 150 }} resizeMode="contain" accessibilityIgnoresInvertColors />
           <Text className="text-gris dark:text-noche-gris text-[14px] leading-[20px] text-center">Los datos viven solo en este teléfono. Guarda un respaldo cada semana o antes de cambiar de teléfono.</Text>
           <BotonDegradado texto="Guardar respaldo" icono="cloud-download-outline" onPress={exportar} cargando={trabajando === 'exportar'} />
           <BotonDegradado texto="Restaurar desde archivo" icono="cloud-upload-outline" variante="contorno" onPress={importar} cargando={trabajando === 'importar'} />

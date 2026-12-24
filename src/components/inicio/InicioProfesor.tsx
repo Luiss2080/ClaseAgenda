@@ -64,7 +64,7 @@ export function InicioProfesor({ encabezado, alCambiar }: Props) {
       ) : !datos.alumnos.length ? (
         <Aparece>
           <Hoja relleno={espacios.xl} curva className="gap-[12px]">
-            <Image source={imagenes.ilustraciones.bienvenida} className="w-full h-[170px]" resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Image source={imagenes.ilustraciones.bienvenida} style={{ width: '100%', height: 170 }} resizeMode="contain" accessibilityIgnoresInvertColors />
             <Text className="text-[22px] font-extra text-tinta dark:text-noche-tinta text-center">Tu agenda empieza aquí</Text>
             <Text className="text-[14.5px] text-gris dark:text-noche-gris text-center leading-[20px]">Sin cuaderno ni chats perdidos: horarios, paquetes, asistencia y avance de cada alumno.</Text>
             <Pasos pasos={[['person-add', 'Agrega a tu alumno con su materia'], ['calendar', 'Ponle su horario fijo de la semana'], ['ticket', 'Véndele un paquete y marca cada clase']]} />
@@ -76,7 +76,7 @@ export function InicioProfesor({ encabezado, alCambiar }: Props) {
           <Aparece>
             <Hoja relleno={espacios.xl} curva className="gap-[12px]">
               <View className="flex-row items-center gap-[12px]">
-                <Image source={imagenes.logo} className="w-[44px] h-[44px] rounded-[12px]" accessibilityIgnoresInvertColors />
+                <Image source={imagenes.logo} style={{ width: 44, height: 44, borderRadius: 12 }} accessibilityIgnoresInvertColors />
                 <View className="flex-1">
                   <Text className="text-[17px] font-extra text-tinta dark:text-noche-tinta">Clases de hoy</Text>
                   <Text className="text-[13.5px] text-gris dark:text-noche-gris">{fechaLarga(hoy)}</Text>

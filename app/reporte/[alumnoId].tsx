@@ -63,7 +63,7 @@ export default function ReporteAlumno() {
           {r && reparto ? (
             r.vacio ? (
               <View className="items-center gap-[8px]">
-                <Image source={imagenes.vacios.periodo} className="w-[150px] h-[150px]" resizeMode="contain" accessibilityIgnoresInvertColors />
+                <Image source={imagenes.vacios.periodo} style={{ width: 150, height: 150 }} resizeMode="contain" accessibilityIgnoresInvertColors />
                 <Text className="text-[14.5px] text-gris dark:text-noche-gris text-center leading-[20px]">{r.vacio}</Text>
               </View>
             ) : (

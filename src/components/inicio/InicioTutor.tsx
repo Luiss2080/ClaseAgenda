@@ -92,7 +92,7 @@ export function InicioTutor({ encabezado }: { encabezado: () => ReactNode }) {
               {datos.notas.map((n) => (
                 <Hoja key={n.id} relleno={espacios.l} className="gap-[8px]">
                   <View className="flex-row items-center gap-[8px]">
-                    <Image source={imagenes.ilustraciones.notas} className="w-[36px] h-[36px]" resizeMode="contain" accessibilityIgnoresInvertColors />
+                    <Image source={imagenes.ilustraciones.notas} style={{ width: 36, height: 36 }} resizeMode="contain" accessibilityIgnoresInvertColors />
                     <Text className="flex-1 text-[15px] font-extra text-tinta dark:text-noche-tinta">{n.alumno.split(' ')[0]} · {fechaMedia(n.fecha)}</Text>
                     <Logro valor={n.valoracion} />
                   </View>
