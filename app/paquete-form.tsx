@@ -7,7 +7,7 @@ import { useSesion } from '../src/auth';
 import { ListaPagos } from '../src/components/alumno/Secciones';
 import { CampoFecha } from '../src/components/clases/Datos';
 import { HojaPago, type Cobro } from '../src/components/clases/HojaPago';
-import { SaldoPaquete } from '../src/components/clases/SaldoPaquete';
+import { ResumenPaquete } from '../src/components/clases/ResumenPaquete';
 import { Text } from '../src/components/Texto';
 import {
   Aparece,
@@ -32,7 +32,6 @@ import {
   venderPaquete,
 } from '../src/db/paquetes';
 import { numero, precioPorClase, validarPaquete, type ErroresPaquete } from '../src/lib/clases';
-import { faltaPaquete } from '../src/lib/cobros';
 import { formatearMonto, hoyISO, plural } from '../src/lib/format';
 import { METODOS } from '../src/lib/mensajes';
 import { espacios } from '../src/ui/tokens';
@@ -177,40 +176,7 @@ export default function PaqueteForm() {
         />
       }
     >
-      {paquete ? (
-        <Aparece>
-          <Hoja relleno={espacios.xl} curva className="gap-[12px]">
-            <SaldoPaquete
-              clases={paquete.clases}
-              usadas={paquete.usadas}
-              vence={paquete.vence}
-              hoy={hoy}
-              grande
-            />
-            {faltaPaquete(paquete) > 0 ? (
-              <BotonDegradado
-                texto={`Registrar pago (falta ${formatearMonto(faltaPaquete(paquete))})`}
-                icono="cash"
-                onPress={() =>
-                  setCobro({
-                    alumnoId: paquete.alumno_id,
-                    alumno: paquete.alumno,
-                    telefono: paquete.tutor_telefono ?? paquete.telefono,
-                    concepto: 'paquete',
-                    paqueteId: paquete.id,
-                    sugerido: faltaPaquete(paquete),
-                    maximo: faltaPaquete(paquete),
-                  })
-                }
-              />
-            ) : (
-              <Text className="text-[14px] font-negrita text-exito dark:text-[#4ADE80]">
-                Pagado por completo
-              </Text>
-            )}
-          </Hoja>
-        </Aparece>
-      ) : null}
+      {paquete ? <ResumenPaquete paquete={paquete} hoy={hoy} onPagar={setCobro} /> : null}
 
       <Aparece indice={1} className="gap-[12px]">
         {editando ? (
