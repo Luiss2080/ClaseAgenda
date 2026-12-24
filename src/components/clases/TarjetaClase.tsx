@@ -47,7 +47,7 @@ export function TarjetaClase({ clase: c, onPress, onMarcar, conFecha, elegida, o
           className="flex-1 gap-[10px]"
         >
           <View className="flex-row items-center gap-[12px]">
-            <View className="items-center w-[56px]">
+            <View className="items-center w-[72px]">
               <Text className="text-[17px] font-extra text-tinta dark:text-noche-tinta">
                 {c.hora}
               </Text>
@@ -69,12 +69,10 @@ export function TarjetaClase({ clase: c, onPress, onMarcar, conFecha, elegida, o
                 {textoMateria(c.materia)}
                 {c.reposicion_id ? ' · reposición' : ''}
               </Text>
+              <View className="flex-row mt-[2px]">
+                <Insignia texto={e.corto} tono={e.tono} icono={e.icono as keyof typeof Ionicons.glyphMap} />
+              </View>
             </View>
-            <Insignia
-              texto={e.corto}
-              tono={e.tono}
-              icono={e.icono as keyof typeof Ionicons.glyphMap}
-            />
           </View>
           {c.tema || c.nota_id ? (
             <View className="flex-row items-center gap-[6px]">

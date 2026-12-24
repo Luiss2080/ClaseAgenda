@@ -30,7 +30,7 @@ export function FilaCobro({ m, onPagar, onAvisar }: Props) {
       </View>
       {m.estado !== 'pagado' ? (
         <View className="flex-row gap-[8px]">
-          <BotonDegradado texto={`Cobrar ${formatearMonto(m.falta)}`} icono="cash" onPress={onPagar} className="flex-1" />
+          <BotonDegradado texto="Cobrar" icono="cash" onPress={onPagar} className="flex-1" />
           {onAvisar ? <BotonDegradado texto="Avisar" icono="logo-whatsapp" variante="contorno" onPress={onAvisar} className="flex-1" /> : null}
         </View>
       ) : null}
