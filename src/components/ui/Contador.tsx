@@ -16,7 +16,7 @@ type Props = {
   adjustsFontSizeToFit?: boolean;
 };
 
-/** Número que cuenta desde cero hasta su valor al aparecer (montos del pozo, totales). */
+/** Número que cuenta desde cero hasta su valor al aparecer (montos cobrados, totales). */
 export function Contador({ valor, formato = formatearMonto, style, className, duracion = 900, demora = 0, numberOfLines, adjustsFontSizeToFit }: Props) {
   const p = useProgreso({ duracion, demora, clave: valor });
   const actual = p >= 1 ? valor : Math.round(valor * p * 100) / 100;

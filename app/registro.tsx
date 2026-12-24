@@ -43,7 +43,7 @@ export default function Registro() {
           <TituloSeccion titulo="Tus datos" subtitulo="Quedan guardados solo en este teléfono" />
           <FilaCampos>
             <Campo etiqueta="Nombre y apellido" icono="person" placeholder="Por ejemplo, Carmen Quispe" value={nombre} onChangeText={cambiar('nombre', setNombre)} error={errores.nombre} autoCapitalize="words" />
-            <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={telefono} onChangeText={cambiar('telefono', setTelefono)} error={errores.telefono} keyboardType="phone-pad" ayuda="Se usa en los comprobantes que compartes" />
+            <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={telefono} onChangeText={cambiar('telefono', setTelefono)} error={errores.telefono} keyboardType="phone-pad" ayuda="Se usa en los recibos y reportes que compartes" />
           </FilaCampos>
           <Campo etiqueta="Usuario" icono="at" placeholder="carmen.q" value={usuario} onChangeText={cambiar('usuario', setUsuario)} error={errores.usuario} autoCapitalize="none" ayuda="Sin espacios ni tildes" />
           <FilaCampos>
