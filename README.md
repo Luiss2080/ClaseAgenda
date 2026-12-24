@@ -14,51 +14,66 @@
 <img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
 </p>
 
-[💡 Propuesta](#-propuesta) · [🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
+[Propuesta](#propuesta) · [Funciones](#funciones) · [Cuentas de prueba](#cuentas-de-prueba) · [Stack](#stack) · [Estructura](#estructura) · [Configuración](#configuración) · [Pruebas](#pruebas)
 
 </div>
 
 ---
 
-## 💡 Propuesta
+## Propuesta
 
-Paquetes de clases con saldo, reposiciones y reporte de avance para los padres.
+Paquetes de clases con saldo, reposiciones y reporte de avance para los padres. Funciona sin conexión: todo se guarda en el teléfono.
 
-**Para:** Profesores particulares e institutos · **Estado:** en desarrollo (base programada, sin probar en teléfono)
+**Para:** profesores particulares e institutos · **Estado:** completa en web y Expo Go; falta el piloto en teléfono y el APK.
 
-## 🚀 Características
+<p align="center">
+<img src="docs/capturas/app/profesor_01_inicio.png" alt="Inicio del profesor" width="220"/>
+<img src="docs/capturas/app/profesor_02_agenda.png" alt="Agenda semanal" width="220"/>
+<img src="docs/capturas/app/tutor_01_inicio.png" alt="Inicio del tutor" width="220"/>
+</p>
 
-### Ya programado
-- Lista y alta, pantalla de detalle y formularios: alumnos con clases, pagos y total pagado.
-- Base de datos local SQLite y validaciones con pruebas.
+## Funciones
 
-### Planificado
-- [ ] Alumnos y horarios
-- [ ] Paquetes con saldo
-- [ ] Asistencia y reposiciones
-- [ ] Notas de avance
-- [ ] Reporte para padres
-- [ ] Aviso de renovación
+- **Agenda:** semana y mes, horarios fijos por alumno, clases sueltas, aviso de cruce de horarios y reposiciones.
+- **Paquetes con saldo:** venta con pago parcial; el saldo nunca queda negativo y las clases sin saldo quedan por cobrar.
+- **Asistencia:** marcado rápido o en lote; la falta sin aviso descuenta y la avisada genera reposición.
+- **Notas de avance:** nota y logro por clase, corregibles sin perder su fecha.
+- **Reporte para padres:** reporte del mes en PDF o por WhatsApp, con gráfico de asistencia.
+- **Renovación y cobros:** lista por renovar con aviso una sola vez por paquete, mensualidades con día de cobro, recibos y CSV.
+- **Tutor:** acceso de solo lectura al saldo, la agenda y las notas de sus hijos, con consultas al profesor.
+- **Además:** notificaciones, historial con filtros, estadísticas con gráficos, favoritos, ayuda, respaldo, tema claro u oscuro y tamaño de letra.
 
-## 🧰 Stack
+## Cuentas de prueba
+
+En la pantalla de ingreso (solo en desarrollo) está la fila «Acceso rápido de prueba». Detalle en [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
+
+| Rol | Usuario |
+|---|---|
+| Profesor con datos | lucia |
+| Tutor | roberto |
+| Profesor sin datos | andres |
+
+## Stack
 
 | Capa | Tecnología |
 |---|---|
 | App | React Native + Expo (TypeScript) |
 | Navegación | Expo Router |
 | Datos | SQLite local (expo-sqlite) |
-| Pruebas | Jest |
+| Estilos | NativeWind (Tailwind) |
+| Gráficos y archivos | react-native-svg, expo-print, expo-sharing |
+| Pruebas | Jest (reglas y flujos con SQLite en memoria) |
 
-## 🗺️ Roadmap
+## Roadmap
 
-1. Completar la base (4 días)
-2. Núcleo de la propuesta (9 días)
-3. Diferenciador (6 días)
-4. Piloto y lanzamiento (12 días)
+1. Completar la base: hecho
+2. Núcleo de la propuesta: hecho
+3. Diferenciador: hecho
+4. Piloto y lanzamiento: pendiente (teléfono y clientes)
 
-📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md)
+[Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md)
 
-## 📂 Estructura
+## Estructura
 
 ```
 ClaseAgenda/
@@ -68,7 +83,7 @@ ClaseAgenda/
 └── .github/    # CI y plantillas
 ```
 
-## 🔧 Configuración
+## Configuración
 
 Requisitos: Node.js 20+ y Expo Go o un emulador.
 
@@ -76,21 +91,22 @@ Requisitos: Node.js 20+ y Expo Go o un emulador.
 git clone https://github.com/Luiss2080/ClaseAgenda.git
 cd ClaseAgenda
 npm install
-npx expo start
+npx expo start --web --port 8092
 ```
 
-## 🧪 Pruebas
+## Pruebas
 
 ```bash
 npm test
 npx tsc --noEmit
+npx expo lint
 ```
 
-## 🤝 Contribuir
+## Contribuir
 
 Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
 
-## 📄 Licencia
+## Licencia
 
 Licencia MIT. Ver [LICENSE](LICENSE).
 
