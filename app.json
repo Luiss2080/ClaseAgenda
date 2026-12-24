@@ -4,22 +4,51 @@
     "slug": "claseagenda",
     "scheme": "claseagenda",
     "version": "0.1.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/marca/icon.png",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.claseagenda"
     },
     "android": {
-      "package": "com.luiss2080.claseagenda"
+      "package": "com.luiss2080.claseagenda",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#6D28D9"
+      }
     },
     "plugins": [
       "expo-router",
-      "expo-notifications"
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#6D28D9"
+        }
+      ],
+      "expo-notifications",
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "ClaseAgenda usa tus fotos solo para tu foto de perfil, que queda guardada en este teléfono."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "ClaseAgenda",
+      "themeColor": "#6D28D9",
+      "backgroundColor": "#F5F3FF"
     }
   }
 }
