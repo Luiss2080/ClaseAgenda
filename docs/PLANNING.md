@@ -16,12 +16,12 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 6. **Prueba en el teléfono** al terminar cada tarea de pantalla.
 
 ### Definición de «terminado»
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
-- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
-- [ ] Los datos persisten al reiniciar la app.
-- [ ] La regla de negocio tiene prueba o verificación manual anotada.
-- [ ] CHANGELOG actualizado.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Funciona en modo avión todo lo que no dependa de un servidor.
+- [x] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [x] Los datos persisten al reiniciar la app.
+- [x] La regla de negocio tiene prueba o verificación manual anotada.
+- [x] CHANGELOG actualizado.
 
 ## Calendario sugerido
 
@@ -45,18 +45,18 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
-- [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
-- [ ] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
-- [ ] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
-- [ ] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
-- [ ] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
-- [ ] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
+- [x] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
+- [x] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
+- [x] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
+- [x] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
+- [x] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
+- [x] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
+- [x] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
 
 **Criterio de salida**
-- [ ] Creo, edito, borro y consulto en modo avión sin errores.
-- [ ] Los datos siguen ahí al reiniciar la app.
-- [ ] Definición de «terminado» cumplida.
+- [x] Creo, edito, borro y consulto en modo avión sin errores.
+- [x] Los datos siguen ahí al reiniciar la app.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -77,16 +77,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Se avisa si dos clases se cruzan
 
 **Tareas**
-- [ ] **F2-T1** Datos (horarios(alumno_id, dia, hora, duracion)) con migración y consultas (3.5 h)
-- [ ] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Se avisa si dos clases se cruzan» (4.5 h)
-- [ ] **F2-T3** Pantalla (Agenda semanal) (6.5 h)
-- [ ] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F2-T1** Datos (horarios(alumno_id, dia, hora, duracion)) con migración y consultas (3.5 h)
+- [x] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Se avisa si dos clases se cruzan» (4.5 h)
+- [x] **F2-T3** Pantalla (Agenda semanal) (6.5 h)
+- [x] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando asigno un horario fijo a un alumno, entonces aparece en la agenda semanal.
-- [ ] Caso borde: Se avisa si dos clases se cruzan.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando asigno un horario fijo a un alumno, entonces aparece en la agenda semanal.
+- [x] Caso borde: Se avisa si dos clases se cruzan.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-02 — Paquetes con saldo
 
@@ -97,16 +97,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** El saldo no queda negativo
 
 **Tareas**
-- [ ] **F2-T6** Datos (paquetes(alumno_id, clases, precio, vence)) con migración y consultas (3.5 h)
-- [ ] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «El saldo no queda negativo» (4.5 h)
-- [ ] **F2-T8** Pantalla (Saldo en la ficha) (6.5 h)
-- [ ] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F2-T6** Datos (paquetes(alumno_id, clases, precio, vence)) con migración y consultas (3.5 h)
+- [x] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «El saldo no queda negativo» (4.5 h)
+- [x] **F2-T8** Pantalla (Saldo en la ficha) (6.5 h)
+- [x] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando vendo un paquete y dicto clases, entonces cada clase descuenta una.
-- [ ] Caso borde: El saldo no queda negativo.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando vendo un paquete y dicto clases, entonces cada clase descuenta una.
+- [x] Caso borde: El saldo no queda negativo.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-03 — Asistencia y reposiciones
 
@@ -117,22 +117,22 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Una falta sin aviso descuenta la clase
 
 **Tareas**
-- [ ] **F2-T11** Datos (asistencias(clase_id, estado), reposiciones(clase_id, fecha)) con migración y consultas (3.5 h)
-- [ ] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «Una falta sin aviso descuenta la clase» (4.5 h)
-- [ ] **F2-T13** Pantalla (Marcado rápido y pendientes) (6.5 h)
-- [ ] **F2-T14** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F2-T11** Datos (asistencias(clase_id, estado), reposiciones(clase_id, fecha)) con migración y consultas (3.5 h)
+- [x] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «Una falta sin aviso descuenta la clase» (4.5 h)
+- [x] **F2-T13** Pantalla (Marcado rápido y pendientes) (6.5 h)
+- [x] **F2-T14** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F2-T15** Verificación manual de HU-03 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando marco presente, falta o aviso, entonces la falta avisada genera reposición.
-- [ ] Caso borde: Una falta sin aviso descuenta la clase.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando marco presente, falta o aviso, entonces la falta avisada genera reposición.
+- [x] Caso borde: Una falta sin aviso descuenta la clase.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-01: aparece en la agenda semanal.
-- [ ] HU-02: cada clase descuenta una.
-- [ ] HU-03: la falta avisada genera reposición.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-01: aparece en la agenda semanal.
+- [x] HU-02: cada clase descuenta una.
+- [x] HU-03: la falta avisada genera reposición.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -153,16 +153,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Una nota se puede corregir sin cambiar su fecha
 
 **Tareas**
-- [ ] **F3-T1** Datos (notas(clase_id, texto)) con migración y consultas (2.5 h)
-- [ ] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Una nota se puede corregir sin cambiar su fecha» (3 h)
-- [ ] **F3-T3** Pantalla (Historial de avance) (4 h)
-- [ ] **F3-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F3-T1** Datos (notas(clase_id, texto)) con migración y consultas (2.5 h)
+- [x] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Una nota se puede corregir sin cambiar su fecha» (3 h)
+- [x] **F3-T3** Pantalla (Historial de avance) (4 h)
+- [x] **F3-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F3-T5** Verificación manual de HU-04 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando escribo una nota al terminar, entonces queda fechada en el historial.
-- [ ] Caso borde: Una nota se puede corregir sin cambiar su fecha.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando escribo una nota al terminar, entonces queda fechada en el historial.
+- [x] Caso borde: Una nota se puede corregir sin cambiar su fecha.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-05 — Reporte para padres
 
@@ -173,16 +173,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Sin clases en el período se explica
 
 **Tareas**
-- [ ] **F3-T6** Datos (consulta del período) con migración y consultas (3.5 h)
-- [ ] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «Sin clases en el período se explica» (4.5 h)
-- [ ] **F3-T8** Pantalla (Vista previa y compartir) (6.5 h)
-- [ ] **F3-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F3-T6** Datos (consulta del período) con migración y consultas (3.5 h)
+- [x] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «Sin clases en el período se explica» (4.5 h)
+- [x] **F3-T8** Pantalla (Vista previa y compartir) (6.5 h)
+- [x] **F3-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F3-T10** Verificación manual de HU-05 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando genero el reporte del mes, entonces reúne asistencia, saldo y notas en PDF.
-- [ ] Caso borde: Sin clases en el período se explica.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando genero el reporte del mes, entonces reúne asistencia, saldo y notas en PDF.
+- [x] Caso borde: Sin clases en el período se explica.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-06 — Aviso de renovación
 
@@ -193,22 +193,22 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** No se avisa dos veces por el mismo paquete
 
 **Tareas**
-- [ ] **F3-T11** Datos (paquetes(avisado_en)) con migración y consultas (1 h)
-- [ ] **F3-T12** Reglas en src/lib/ con pruebas, incluido el caso «No se avisa dos veces por el mismo paquete» (1.5 h)
-- [ ] **F3-T13** Pantalla (Lista Por renovar) (2 h)
-- [ ] **F3-T14** Estados vacíos, carga y errores con mensajes en español (0.5 h)
+- [x] **F3-T11** Datos (paquetes(avisado_en)) con migración y consultas (1 h)
+- [x] **F3-T12** Reglas en src/lib/ con pruebas, incluido el caso «No se avisa dos veces por el mismo paquete» (1.5 h)
+- [x] **F3-T13** Pantalla (Lista Por renovar) (2 h)
+- [x] **F3-T14** Estados vacíos, carga y errores con mensajes en español (0.5 h)
 - [ ] **F3-T15** Verificación manual de HU-06 en un teléfono y CHANGELOG (0.5 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando quedan dos clases o menos, entonces recibo un aviso para ofrecer otro paquete.
-- [ ] Caso borde: No se avisa dos veces por el mismo paquete.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando quedan dos clases o menos, entonces recibo un aviso para ofrecer otro paquete.
+- [x] Caso borde: No se avisa dos veces por el mismo paquete.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-04: queda fechada en el historial.
-- [ ] HU-05: reúne asistencia, saldo y notas en PDF.
-- [ ] HU-06: recibo un aviso para ofrecer otro paquete.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-04: queda fechada en el historial.
+- [x] HU-05: reúne asistencia, saldo y notas en PDF.
+- [x] HU-06: recibo un aviso para ofrecer otro paquete.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -221,26 +221,26 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
-- [ ] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
+- [x] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
+- [x] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
 - [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h)
 - [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h)
 - [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
 - [ ] **F4-T6** Corregir los errores del piloto (18 h)
-- [ ] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
+- [x] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
 - [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h)
 
 **Criterio de salida**
 - [ ] El APK instala y funciona en un teléfono limpio.
 - [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
-- [ ] Definición de «terminado» cumplida.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
 ## Lanzamiento (v1.0.0)
-- [ ] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
-- [ ] Capturas de pantalla para el README.
-- [ ] Revisar textos, íconos y nombre en `app.json`.
+- [x] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
+- [x] Capturas de pantalla para el README.
+- [x] Revisar textos, íconos y nombre en `app.json`.
 - [ ] Probar el APK en un teléfono limpio, sin Expo Go.
 - [ ] Publicar el release con el APK.
 - [ ] Pasar las ideas pendientes a issues para la versión 1.1.

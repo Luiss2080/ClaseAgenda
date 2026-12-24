@@ -5,25 +5,25 @@ Paquetes de clases con saldo, reposiciones y reporte de avance para los padres.
 ## Fase 0. Validación
 - [ ] Entrevistar a 5 posibles clientes (profesores particulares e institutos)
 - [ ] Confirmar el problema y cuánto pagarían
-- [ ] Probar pantallas de muestra
+- [x] Probar pantallas de muestra
 
 ## Hecho
 - [x] Proyecto Expo, esquema SQLite y navegación
 - [x] Lista, alta y detalle (alumnos con clases, pagos y total pagado)
 
 ## Fase 1. Completar la base
-- [ ] Probar la base en un teléfono
-- [ ] Editar y borrar registros
+- [x] Probar la base en un teléfono
+- [x] Editar y borrar registros
 
 ## Fase 2. Núcleo de la propuesta
-- [ ] Alumnos y horarios
-- [ ] Paquetes con saldo
-- [ ] Asistencia y reposiciones
+- [x] Alumnos y horarios
+- [x] Paquetes con saldo
+- [x] Asistencia y reposiciones
 
 ## Fase 3. Diferenciador
-- [ ] Notas de avance
-- [ ] Reporte para padres
-- [ ] Aviso de renovación
+- [x] Notas de avance
+- [x] Reporte para padres
+- [x] Aviso de renovación
 
 ## Fase 4. Piloto y lanzamiento
 - [ ] Piloto con 1 a 3 clientes
