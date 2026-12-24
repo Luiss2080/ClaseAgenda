@@ -1,11 +1,11 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * Carga datos al entrar a la pantalla (y al volver a ella), con estados de carga, error y refresco.
- * `datos` es undefined mientras carga por primera vez.
+ * `datos` es undefined mientras carga por primera vez. Si cambian las `claves` (semana, filtro…), vuelve a cargar.
  */
-export function useCarga<T>(cargar: () => Promise<T>) {
+export function useCarga<T>(cargar: () => Promise<T>, claves: unknown[] = []) {
   const [datos, setDatos] = useState<T | undefined>(undefined);
   const [error, setError] = useState(false);
   const [refrescando, setRefrescando] = useState(false);
@@ -29,6 +29,16 @@ export function useCarga<T>(cargar: () => Promise<T>) {
       void recargar();
     }, [recargar]),
   );
+
+  const clave = JSON.stringify(claves);
+  const primera = useRef(true);
+  useEffect(() => {
+    if (primera.current) {
+      primera.current = false;
+      return;
+    }
+    void recargar();
+  }, [clave, recargar]);
 
   const refrescar = useCallback(async () => {
     setRefrescando(true);
