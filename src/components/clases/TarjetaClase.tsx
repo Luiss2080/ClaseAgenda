@@ -70,7 +70,11 @@ export function TarjetaClase({ clase: c, onPress, onMarcar, conFecha, elegida, o
                 {c.reposicion_id ? ' · reposición' : ''}
               </Text>
               <View className="flex-row mt-[2px]">
-                <Insignia texto={e.corto} tono={e.tono} icono={e.icono as keyof typeof Ionicons.glyphMap} />
+                <Insignia
+                  texto={e.corto}
+                  tono={e.tono}
+                  icono={e.icono as keyof typeof Ionicons.glyphMap}
+                />
               </View>
             </View>
           </View>
