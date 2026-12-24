@@ -108,3 +108,8 @@ export async function marcarVarias(db: SQLiteDatabase, profesorId: number, ids: 
   for (const id of ids) res.push(await marcarClase(db, profesorId, id, estado));
   return res;
 }
+
+/** Reposición que generó una clase (falta con aviso o cancelada), si la hay. */
+export function reposicionDeClase(db: SQLiteDatabase, claseId: number): Promise<{ id: number; fecha: string | null; nueva_clase_id: number | null } | null> {
+  return db.getFirstAsync('SELECT id, fecha, nueva_clase_id FROM reposiciones WHERE clase_id = ?', claseId);
+}
