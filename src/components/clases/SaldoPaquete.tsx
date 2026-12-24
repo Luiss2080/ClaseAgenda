@@ -19,7 +19,7 @@ export function SaldoPaquete({ clases, usadas, vence, hoy, grande }: Props) {
     <View className="gap-[8px]" accessible accessibilityLabel={`Saldo del paquete: ${plural(saldo, 'clase', 'clases')} de ${clases}. ${e.texto}`}>
       <View className="flex-row items-end justify-between gap-[8px]">
         <View className="flex-row items-end gap-[6px]">
-          <Contador valor={saldo} className={`${grande ? 'text-[40px]' : 'text-[26px]'} font-extra text-tinta dark:text-noche-tinta`} />
+          <Contador valor={saldo} formato={(n) => String(Math.round(n))} className={`${grande ? 'text-[40px]' : 'text-[26px]'} font-extra text-tinta dark:text-noche-tinta`} />
           <Text className={`${grande ? 'text-[16px] mb-[8px]' : 'text-[14px] mb-[4px]'} font-negrita text-gris dark:text-noche-gris`}>de {clases} clases</Text>
         </View>
         <Insignia texto={e.texto} tono={e.tono} icono={e.icono as never} />
