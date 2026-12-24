@@ -199,10 +199,10 @@ Tablas actuales: `alumnos`, `clases`, `pagos`. Cambios previstos y SQL en [DATOS
 | Situación | Mensaje |
 |---|---|
 | Guardado | Guardado correctamente. |
-| Error al guardar | No se pudo guardar. Intentá de nuevo. |
+| Error al guardar | No se pudo guardar. Intenta de nuevo. |
 | Campo vacío | Completá este campo. |
 | Lista vacía | Todavía no hay registros. |
-| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| Confirmar borrado | ¿Seguro que quieres borrarlo? Esta acción no se puede deshacer. |
 | RP-01 | Se avisa si dos clases se cruzan. |
 | RP-02 | El saldo no queda negativo. |
 | RP-03 | Una falta sin aviso descuenta la clase. |

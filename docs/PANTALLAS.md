@@ -64,7 +64,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Se avisa si dos clases se cruzan.» |
 
 ### HU-02 Paquetes con saldo — `app/paquetes-saldo.tsx`
@@ -92,7 +92,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «El saldo no queda negativo.» |
 
 ### HU-03 Asistencia y reposiciones — `app/asistencia-y-reposiciones.tsx`
@@ -120,7 +120,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Una falta sin aviso descuenta la clase.» |
 
 ### HU-04 Notas de avance — `app/notas-avance.tsx`
@@ -148,7 +148,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Una nota se puede corregir sin cambiar su fecha.» |
 
 ### HU-05 Reporte para padres — `app/reporte-padres.tsx`
@@ -176,7 +176,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Sin clases en el período se explica.» |
 
 ### HU-06 Aviso de renovación — `app/aviso-renovacion.tsx`
@@ -204,6 +204,6 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «No se avisa dos veces por el mismo paquete.» |
 
