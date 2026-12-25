@@ -20,7 +20,7 @@ import { textoDuracion, textoRango } from '../../src/lib/agenda';
 import { ESTADOS_CLASE } from '../../src/lib/clases';
 import { abrirWhatsapp } from '../../src/lib/compartir';
 import { fechaLarga, fechaMedia } from '../../src/lib/fechas';
-import { hoyISO } from '../../src/lib/format';
+import { diaLocal, hoyISO } from '../../src/lib/format';
 import { textoMateria } from '../../src/lib/materias';
 import { textoRecordatorioClase } from '../../src/lib/mensajes';
 import { espacios } from '../../src/ui/tokens';
@@ -124,7 +124,7 @@ export default function DetalleClase() {
           ) : null}
 
           <Aparece indice={2} className="gap-[12px]">
-            <TituloSeccion titulo="Nota de avance" subtitulo={datos.nota?.editado_en ? `Corregida el ${fechaMedia(datos.nota.editado_en.slice(0, 10))}` : undefined} />
+            <TituloSeccion titulo="Nota de avance" subtitulo={datos.nota?.editado_en ? `Corregida el ${fechaMedia(diaLocal(datos.nota.editado_en))}` : undefined} />
             {datos.nota ? (
               <Hoja relleno={espacios.l} className="gap-[10px]">
                 <Logro valor={datos.nota.valoracion} tamano={18} />

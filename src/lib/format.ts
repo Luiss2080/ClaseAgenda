@@ -19,6 +19,11 @@ export function hoyISO(fecha: Date = new Date()): string {
   return `${fecha.getFullYear()}-${mes}-${dia}`;
 }
 
+/** Día local (AAAA-MM-DD) de una marca de tiempo guardada en UTC; una fecha sola se deja igual. */
+export function diaLocal(marca: string): string {
+  return marca.length <= 10 ? marca : hoyISO(new Date(marca));
+}
+
 /** Hora local HH:MM. */
 export function horaActual(fecha: Date = new Date()): string {
   return `${String(fecha.getHours()).padStart(2, '0')}:${String(fecha.getMinutes()).padStart(2, '0')}`;

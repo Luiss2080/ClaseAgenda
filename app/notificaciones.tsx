@@ -12,7 +12,7 @@ import { volver } from '../src/components/useCarga';
 import { archivarAviso, marcarAviso, marcarTodosLeidos, type FilaAviso } from '../src/db/extras';
 import { TIPOS_AVISO, type TipoAviso } from '../src/lib/avisos';
 import { cuando } from '../src/lib/fechas';
-import { hoyISO } from '../src/lib/format';
+import { diaLocal, hoyISO } from '../src/lib/format';
 import { agruparPorFecha } from '../src/lib/historial';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
@@ -51,7 +51,7 @@ export default function Notificaciones() {
     filtro === 'todos' ? true : filtro === 'sin_leer' ? !a.leido_en : a.tipo === filtro,
   );
   const grupos = agruparPorFecha(
-    lista.map((a) => ({ ...a, fecha: a.creado_en.slice(0, 10) })),
+    lista.map((a) => ({ ...a, fecha: diaLocal(a.creado_en) })),
     hoy,
   );
   const tipos = [...new Set((datos ?? []).map((a) => a.tipo as TipoAviso))].filter(
@@ -228,7 +228,7 @@ export default function Notificaciones() {
                           <Text className="text-[13.5px] text-gris dark:text-noche-gris leading-[19px]" numberOfLines={3}>
                             {a.mensaje}
                           </Text>
-                          <Text className="text-[12px] text-marca dark:text-noche-marca font-negrita mt-[2px]">{cuando(a.creado_en.slice(0, 10), hoy)}</Text>
+                          <Text className="text-[12px] text-marca dark:text-noche-marca font-negrita mt-[2px]">{cuando(diaLocal(a.creado_en), hoy)}</Text>
                         </View>
                         {!a.leido_en ? (
                           <View className="w-[10px] h-[10px] rounded-[5px] bg-primario mt-[6px]" accessibilityElementsHidden />

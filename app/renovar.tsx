@@ -11,7 +11,7 @@ import { useCarga, volver } from '../src/components/useCarga';
 import { marcarOfrecido, porRenovar, type PorRenovar } from '../src/db/paquetes';
 import { abrirWhatsapp } from '../src/lib/compartir';
 import { fechaMedia } from '../src/lib/fechas';
-import { hoyISO, plural } from '../src/lib/format';
+import { diaLocal, hoyISO, plural } from '../src/lib/format';
 import { textoMateria } from '../src/lib/materias';
 import { textoRenovacion } from '../src/lib/mensajes';
 import { colores } from '../src/theme';
@@ -62,7 +62,7 @@ export default function Renovar() {
                       <Text className="text-[16px] font-extra text-tinta dark:text-noche-tinta">{p.alumno}</Text>
                       <Text className="text-[13px] text-gris dark:text-noche-gris">
                         {textoMateria(p.materia)}
-                        {p.ofrecido_en ? ` · ofrecido el ${fechaMedia(p.ofrecido_en.slice(0, 10))}` : ''}
+                        {p.ofrecido_en ? ` · ofrecido el ${fechaMedia(diaLocal(p.ofrecido_en))}` : ''}
                       </Text>
                     </View>
                   </View>

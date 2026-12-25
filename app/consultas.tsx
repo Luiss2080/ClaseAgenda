@@ -16,7 +16,7 @@ import { hijosDeTutor } from '../src/db/alumnos';
 import { borrarConsulta, cambiarEstadoConsulta, consultasDe, crearConsulta, type Consulta } from '../src/db/extras';
 import { ESTADOS_CONSULTA, textoTema, validarConsulta, type EstadoConsulta } from '../src/lib/ayuda';
 import { cuando } from '../src/lib/fechas';
-import { hoyISO } from '../src/lib/format';
+import { diaLocal, hoyISO } from '../src/lib/format';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
 
@@ -156,7 +156,7 @@ export default function Consultas() {
                       <Text className="text-[16px] font-extra text-tinta dark:text-noche-tinta">{textoTema(c.tema)}</Text>
                       <Text className="text-[13px] text-gris dark:text-noche-gris">
                         {profesor ? `${c.tutor} · ` : ''}
-                        {c.alumno} · {cuando(c.creado_en.slice(0, 10), hoy)}
+                        {c.alumno} · {cuando(diaLocal(c.creado_en), hoy)}
                       </Text>
                     </View>
                     <Insignia texto={e.texto} tono={e.tono} icono={e.icono as keyof typeof Ionicons.glyphMap} />
