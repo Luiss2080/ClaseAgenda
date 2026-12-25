@@ -1,4 +1,5 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
+import { hoyISO } from './format';
 
 /**
  * Respaldo de los datos de un profesor en un archivo JSON (F4-T2): alumnos, horarios, paquetes, clases,
@@ -111,4 +112,4 @@ export async function restaurarRespaldo(db: SQLiteDatabase, profesorId: number, 
 }
 
 /** Nombre del archivo: claseagenda-respaldo-2026-12-24.json. */
-export const nombreArchivo = (ahora = new Date()) => `claseagenda-respaldo-${ahora.toISOString().slice(0, 10)}.json`;
+export const nombreArchivo = (ahora = new Date()) => `claseagenda-respaldo-${hoyISO(ahora)}.json`;
