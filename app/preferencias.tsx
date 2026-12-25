@@ -53,8 +53,8 @@ export default function Preferencias() {
   return (
     <Pantalla encabezado={<EncabezadoApp titulo="Preferencias" subtitulo="Ajusta la app a tu gusto" onAtras={volver(router)} />}>
       <Aparece className="gap-[12px]">
-        <TituloSeccion titulo="Recordatorios" subtitulo="Notificaciones del teléfono" />
         <Hoja relleno={espacios.l} className="gap-[16px]">
+          <TituloSeccion titulo="Recordatorios" subtitulo="Notificaciones del teléfono" />
           <Fila icono="notifications" titulo="Avisarme" detalle={usuario?.rol === 'profesor' ? 'Resumen de tus clases cada mañana y aviso de renovación' : 'Media hora antes de cada clase de tus hijos'}>
             <Interruptor etiqueta="Recordatorios en el teléfono" valor={prefs.notificaciones} onCambiar={(v) => void guardar({ notificaciones: v }, v ? 'Recordatorios activados' : 'Recordatorios apagados')} />
           </Fila>
