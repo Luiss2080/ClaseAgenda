@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
@@ -76,6 +77,15 @@ export default function Login() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="grow" bounces={false} showsVerticalScrollIndicator={false}>
         <View className="overflow-hidden max-h-[330px]">
           <ImagenAncha source={imagenes.cabeceraLogin} proporcion={proporciones.cabeceraLogin} />
+          {/* Velo claro a la izquierda para que el nombre y el eslogan se lean sobre la foto. */}
+          <LinearGradient
+            colors={['rgba(245,243,255,0.97)', 'rgba(245,243,255,0.85)', 'rgba(245,243,255,0)']}
+            locations={[0, 0.5, 0.8]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={StyleSheet.absoluteFill}
+            pointerEvents="none"
+          />
           <View className="absolute left-[20px] gap-[2px]" style={{ top: top + espacios.xl }}>
             <Image source={imagenes.logo} style={estilos.logo} accessibilityLabel="Logo de ClaseAgenda" />
             <Text className="text-[32px] font-extra text-oscuro -tracking-[0.5px] mt-[8px]" style={halo} accessibilityRole="header">
