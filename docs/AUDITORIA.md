@@ -108,3 +108,25 @@ teléfono físico, un servidor externo o una decisión del dueño).
 | PLAN | Fase 0 (entrevistas) y fase 4 (piloto, APK) | imposible | Decisión y trabajo del dueño |
 | PLAN | Fases 1 a 3 | hecho ahora | ver arriba |
 | ESTADO | Actualizado con lo que ya funciona | hecho ahora | `docs/ESTADO.md` |
+
+## Revisión final BRIEF7 (24/12/2026)
+
+Recorrido en Expo web (puerto 8092) en celular 412×915 y tablet 820×1180, claro y oscuro, con las tres cuentas
+(Lucía profesora, Roberto tutor, Andrés sin datos), comparando con las capturas de CrucePass.
+
+- **Login:** tarjeta superpuesta, campos con ícono, botón con degradado, «Acceso rápido de prueba» que solo rellena
+  y «Síguenos en redes» con íconos reales. Nombre y eslogan propios.
+- **Inicio y menú:** 21 rutas de la profesora y las del tutor recorridas sin errores de consola ni desbordes; barra
+  inferior con el botón central (Marcar para el profesor, Mis hijos para el tutor); estados vacíos ilustrados con
+  Andrés.
+- **Acciones reales probadas:** agregar alumno con paquete (abre su horario fijo y aparece en Alumnos), marcar todas
+  las clases del día como presentes (la agenda las muestra «Presente») y exportar los cobros del mes en CSV (se
+  descarga `cobros-2026-12.csv`).
+- **Corregido:**
+  - Login: el nombre y el eslogan iban sobre la foto sin velo y «avances» quedaba encima del alumno; ahora hay un
+    velo claro a la izquierda, como en las otras apps.
+  - Preferencias: el título «Recordatorios» quedaba fuera de la tarjeta, encima de la cabecera morada, y no se leía;
+    ahora va dentro de la tarjeta.
+  - Avisos, consultas, nota corregida y paquete ofrecido tomaban el día de la marca en UTC; de noche (UTC−4) salía
+    el día siguiente. Ahora usan la fecha local (`diaLocal`).
+- **Verificación:** `tsc --noEmit` sin errores; `npm test` 13 suites y 54 pruebas en verde.
