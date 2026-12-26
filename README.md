@@ -1,38 +1,49 @@
 <div align="center">
-
-<img src="docs/assets/logo.svg" alt="ClaseAgenda" width="96" height="96"/>
-
-# ClaseAgenda
-
-**Paquetes de clases con saldo, reposiciones y reporte de avance para los padres.**
-
-<p>
-<img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo" alt="Expo"/>
-<img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react" alt="React_Native"/>
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript"/>
-<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite" alt="SQLite"/>
-<img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
-</p>
-
-[Propuesta](#propuesta) · [Funciones](#funciones) · [Cuentas de prueba](#cuentas-de-prueba) · [Stack](#stack) · [Estructura](#estructura) · [Configuración](#configuración) · [Pruebas](#pruebas)
-
+  <img src="docs/assets/logo.svg" width="96" alt="Logo de ClaseAgenda" />
+  <h1>ClaseAgenda</h1>
+  <p><b>Paquetes de clases con saldo, reposiciones y reporte de avance para los padres.</b></p>
+  <img src="https://img.shields.io/badge/estado-en%20desarrollo-orange?style=for-the-badge" alt="estado en desarrollo" />
+  <img src="https://img.shields.io/badge/Expo-58-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo 58" />
+  <img src="https://img.shields.io/badge/React%20Native-0.88-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native 0.88" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/NativeWind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="NativeWind 4" />
+  <img src="https://img.shields.io/badge/SQLite-local-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite local" />
+  <img src="https://img.shields.io/github/actions/workflow/status/Luiss2080/ClaseAgenda/ci.yml?branch=main&style=for-the-badge&label=CI" alt="Estado de CI" />
+  <img src="https://img.shields.io/badge/licencia-MIT-green?style=for-the-badge" alt="licencia MIT" />
+  <img src="https://img.shields.io/github/last-commit/Luiss2080/ClaseAgenda?style=for-the-badge&color=0ea5e9" alt="Último commit" />
+  <p>
+    <a href="#-inicio-rápido">Inicio rápido</a> ·
+    <a href="#-características">Características</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
+    <a href="#-pruebas">Pruebas</a> ·
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
+  </p>
 </div>
 
----
-
-## Propuesta
-
-Paquetes de clases con saldo, reposiciones y reporte de avance para los padres. Funciona sin conexión: todo se guarda en el teléfono.
+**ClaseAgenda** es una app móvil para Android e iOS que funciona sin conexión: los datos quedan en el teléfono.
 
 **Para:** profesores particulares e institutos · **Estado:** completa en web y Expo Go; falta el piloto en teléfono y el APK.
 
-<p align="center">
-<img src="docs/capturas/app/profesor_01_inicio.png" alt="Inicio del profesor" width="220"/>
-<img src="docs/capturas/app/profesor_02_agenda.png" alt="Agenda semanal" width="220"/>
-<img src="docs/capturas/app/tutor_01_inicio.png" alt="Inicio del tutor" width="220"/>
-</p>
+## 🎬 Vista rápida
 
-## Funciones
+Capturas reales de la app en el navegador, a tamaño de celular, con datos de ejemplo ficticios.
+
+<table>
+ <tr>
+  <td align="center" valign="top"><img src="docs/capturas/app/profesor_01_inicio.png" width="240" alt="Inicio del profesor"><br><sub>Inicio del profesor</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/app/profesor_02_agenda.png" width="240" alt="Agenda semanal"><br><sub>Agenda semanal</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/app/profesor_05_cobros.png" width="240" alt="Cobros"><br><sub>Cobros</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/app/tutor_01_inicio.png" width="240" alt="Inicio del tutor"><br><sub>Inicio del tutor</sub></td>
+ </tr>
+</table>
+
+```text
+Alumno y horario → paquete de clases → asistencia → nota de avance
+   → reporte para los padres → renovación y cobro
+```
+
+## ✨ Características
 
 - **Agenda:** semana y mes, horarios fijos por alumno, clases sueltas, aviso de cruce de horarios y reposiciones.
 - **Paquetes con saldo:** venta con pago parcial; el saldo nunca queda negativo y las clases sin saldo quedan por cobrar.
@@ -43,17 +54,14 @@ Paquetes de clases con saldo, reposiciones y reporte de avance para los padres. 
 - **Tutor:** acceso de solo lectura al saldo, la agenda y las notas de sus hijos, con consultas al profesor.
 - **Además:** notificaciones, historial con filtros, estadísticas con gráficos, favoritos, ayuda, respaldo, tema claro u oscuro y tamaño de letra.
 
-## Cuentas de prueba
+## 🏗️ Arquitectura
 
-En la pantalla de ingreso (solo en desarrollo) está la fila «Acceso rápido de prueba». Detalle en [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
-
-| Rol | Usuario |
-|---|---|
-| Profesor con datos | lucia |
-| Tutor | roberto |
-| Profesor sin datos | andres |
-
-## Stack
+```mermaid
+flowchart LR
+    P["Pantallas<br/>app/ (Expo Router)"] --> C["Componentes y reglas<br/>src/components y src/lib"]
+    C --> D["Consultas y migraciones<br/>src/db"]
+    D --> S[("SQLite<br/>en el dispositivo")]
+```
 
 | Capa | Tecnología |
 |---|---|
@@ -64,56 +72,76 @@ En la pantalla de ingreso (solo en desarrollo) está la fila «Acceso rápido de
 | Gráficos y archivos | react-native-svg, expo-print, expo-sharing |
 | Pruebas | Jest (reglas y flujos con SQLite en memoria) |
 
-## Roadmap
+<details>
+<summary>Estructura de carpetas</summary>
 
-1. Completar la base: hecho
-2. Núcleo de la propuesta: hecho
-3. Diferenciador: hecho
-4. Piloto y lanzamiento: pendiente (teléfono y clientes)
-
-[Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md)
-
-## Estructura
-
-```
+```text
 ClaseAgenda/
-├── app/        # Pantallas y rutas
+├── app/        # Pantallas y rutas (Expo Router)
 ├── src/        # Base de datos, componentes y lógica
-├── docs/       # Propuesta, planes y estado
+├── docs/       # Propuesta, planes, capturas y estado
 └── .github/    # CI y plantillas
 ```
 
-## Configuración
+</details>
 
-Requisitos: Node.js 20+ y Expo Go o un emulador.
+## 🚀 Inicio rápido
 
-```bash
-git clone https://github.com/Luiss2080/ClaseAgenda.git
-cd ClaseAgenda
-npm install
-npx expo start --web --port 8092
-```
+| Requisito | Versión |
+|---|---|
+| Node.js | 20 o superior |
+| Teléfono o emulador | Expo Go, o un emulador de Android o iOS |
 
-## Pruebas
+1. Clona el repositorio e instala las dependencias.
+   ```bash
+   git clone https://github.com/Luiss2080/ClaseAgenda.git
+   cd ClaseAgenda
+   npm install
+   ```
+2. Levanta la app y escanea el código QR con Expo Go. La base local se crea sola en el primer arranque.
+   ```bash
+   npx expo start
+   ```
+3. O mírala en el navegador.
+   ```bash
+   npx expo start --web --port 8092
+   ```
+
+Cuentas de prueba (solo en desarrollo): [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
+
+## 🧪 Pruebas
 
 ```bash
 npm test
 npx tsc --noEmit
-npx expo lint
+npm run lint
 ```
 
-## Contribuir
+Las pruebas cubren las reglas y los flujos con SQLite en memoria.
 
-Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
+## 🔒 Seguridad
 
-## Licencia
+- Los datos se guardan solo en el dispositivo (SQLite): no hay servidor ni cuentas en la nube.
+- Las contraseñas locales se guardan con sal y hash. Protegen la entrada a la app, pero no reemplazan el bloqueo del teléfono.
+- El respaldo se hace a mano: si se pierde el teléfono sin haber guardado uno, se pierden los datos.
+- Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).
 
-Licencia MIT. Ver [LICENSE](LICENSE).
+## 🚧 Lo que todavía no existe
 
----
+- Prueba en un teléfono real y piloto con clientes: hasta ahora se verificó en el navegador.
+- APK publicado.
+- Sincronización entre teléfonos: el tutor entra en el mismo dispositivo, porque no hay servidor.
+
+📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md) · [Auditoría](docs/AUDITORIA.md)
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md) antes de abrir un pull request. Para errores o ideas abre un [issue](../../issues/new); los problemas de seguridad se informan según la [política de seguridad](SECURITY.md). Ayuda en [SUPPORT.md](SUPPORT.md) y cambios en el [CHANGELOG](CHANGELOG.md).
+
+## 📄 Licencia
+
+Distribuido bajo la licencia **MIT**. Ver [LICENSE](LICENSE).
 
 <div align="center">
-
-Hecho por [Luiss2080](https://github.com/Luiss2080)
-
+  <sub>Hecho por Luiss2080 · ClaseAgenda</sub>
 </div>
