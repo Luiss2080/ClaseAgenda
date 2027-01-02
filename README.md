@@ -27,16 +27,25 @@
 
 ## 🎬 Vista rápida
 
-Capturas reales de la app en el navegador, a tamaño de celular, con datos de ejemplo ficticios.
+<p align="center">
+  <img src="docs/capturas/app/profesor_01_inicio.png" width="85%" alt="Inicio de la profesora Lucía con las clases de hoy, alumnos por renovar, saldo por cobrar en Bs y accesos a marcar, alumno nuevo y cobros" />
+</p>
 
-<table>
- <tr>
-  <td align="center" valign="top"><img src="docs/capturas/app/profesor_01_inicio.png" width="240" alt="Inicio del profesor"><br><sub>Inicio del profesor</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/app/profesor_02_agenda.png" width="240" alt="Agenda semanal"><br><sub>Agenda semanal</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/app/profesor_05_cobros.png" width="240" alt="Cobros"><br><sub>Cobros</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/app/tutor_01_inicio.png" width="240" alt="Inicio del tutor"><br><sub>Inicio del tutor</sub></td>
- </tr>
-</table>
+<sub>Capturas reales de la app en su versión web de Expo (`npx expo start --web`), a tamaño de celular (390×844, doble densidad), con los datos de demostración ficticios del modo desarrollo.</sub>
+
+| Agenda semanal | Alumnos con filtros |
+|---|---|
+| <img src="docs/capturas/app/profesor_02_agenda.png" alt="Agenda semanal con selector de días y las clases del viernes con botón para marcar asistencia" /> | <img src="docs/capturas/app/profesor_03_alumnos.png" alt="Lista de alumnos con buscador, filtros por estado con contadores y saldo de clases de cada uno" /> |
+| **Marcar asistencia** | **Paquetes con saldo** |
+| <img src="docs/capturas/app/profesor_04_asistencia.png" alt="Pantalla para marcar asistencia con pestañas Por marcar y Reposiciones y la acción de marcar todas como presente" /> | <img src="docs/capturas/app/profesor_06_paquetes.png" alt="Paquetes vendidos con total vendido y pendiente en Bs, filtros por estado y barra de clases usadas" /> |
+| **Cobros del mes** | **Estadísticas** |
+| <img src="docs/capturas/app/profesor_05_cobros.png" alt="Cobros del mes con monto cobrado, esperado y faltante en Bs, y mensualidades con botones Cobrar y Avisar" /> | <img src="docs/capturas/app/profesor_07_estadisticas.png" alt="Estadísticas con ingresos del mes, alumnos activos, asistencia y gráfico de clases dictadas por mes" /> |
+
+**Vista del tutor** (cuenta de solo lectura para los padres, 390×844)
+
+| Inicio | Mis hijos | Consultas |
+|---|---|---|
+| <img src="docs/capturas/app/tutor_01_inicio.png" width="260" alt="Inicio del tutor con el saldo de clases de cada hijo y accesos a avance, reporte y consultas" /> | <img src="docs/capturas/app/tutor_02_mis_hijos.png" width="260" alt="Ficha de cada hijo con clases restantes, próxima clase y botones de ficha, avance y reporte" /> | <img src="docs/capturas/app/tutor_03_consultas.png" width="260" alt="Consultas del tutor al profesor con su estado Enviada, En revisión o Respondida" /> |
 
 ```text
 Alumno y horario → paquete de clases → asistencia → nota de avance
@@ -89,7 +98,7 @@ ClaseAgenda/
 
 | Requisito | Versión |
 |---|---|
-| Node.js | 20 o superior |
+| Node.js | 24 (la versión de la CI; las pruebas usan `node:sqlite`) |
 | Teléfono o emulador | Expo Go, o un emulador de Android o iOS |
 
 1. Clona el repositorio e instala las dependencias.
@@ -107,7 +116,15 @@ ClaseAgenda/
    npx expo start --web --port 8092
    ```
 
-Cuentas de prueba (solo en desarrollo): [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
+Cuentas de prueba (solo en desarrollo): [docs/CREDENCIALES.md](docs/CREDENCIALES.md). La fila «Acceso rápido de prueba» del inicio de sesión solo aparece en desarrollo o en una exportación web hecha con `EXPO_PUBLIC_DEMO=1`.
+
+## ⚙️ Variables de entorno
+
+| Variable | Para qué sirve |
+|---|---|
+| `EXPO_PUBLIC_DEMO` | Con valor `1` activa los datos y las cuentas de demostración fuera de desarrollo (por ejemplo, en una exportación web o un APK de prueba). Sin ella, la app publicada no las muestra. |
+
+No hay servidor, claves ni `.env`: todo queda en el teléfono.
 
 ## 🧪 Pruebas
 
@@ -117,7 +134,7 @@ npx tsc --noEmit
 npm run lint
 ```
 
-Las pruebas cubren las reglas y los flujos con SQLite en memoria.
+Última ejecución: **54 pruebas en 13 suites de Jest, todas en verde**; `tsc --noEmit` y `expo lint` sin errores. Cubren las reglas y los flujos con SQLite en memoria.
 
 ## 🔒 Seguridad
 
@@ -129,7 +146,7 @@ Las pruebas cubren las reglas y los flujos con SQLite en memoria.
 ## 🚧 Lo que todavía no existe
 
 - Prueba en un teléfono real y piloto con clientes: hasta ahora se verificó en el navegador.
-- APK publicado.
+- APK publicado: hay un APK de prueba en [`apk/`](apk/), generado con `npm run build:apk` (EAS local), que tampoco se ha probado en un teléfono real.
 - Sincronización entre teléfonos: el tutor entra en el mismo dispositivo, porque no hay servidor.
 
 📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md) · [Auditoría](docs/AUDITORIA.md)
